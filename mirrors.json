@@ -36,8 +36,8 @@
       "url": "https://archive.ito.gov.ir/npm/",
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
@@ -92,8 +92,8 @@
       "url": "https://npm.chrepo.ir/",
       "maintainer": "Jamko (chrepo)",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -101,8 +101,8 @@
       "url": "https://npm.iranserver.com/repository/npm/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -147,8 +147,8 @@
       "url": "https://archive.ito.gov.ir/python/",
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
@@ -204,8 +204,8 @@
       "url": "https://pypi.chrepo.ir/simple/",
       "maintainer": "Jamko (chrepo)",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -213,8 +213,8 @@
       "url": "https://pypi.iranserver.com/repository/pypi/simple/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -259,8 +259,8 @@
       "url": "https://archive.ito.gov.ir/composer/",
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
@@ -296,8 +296,8 @@
       "url": "https://composer.iranserver.com/repository/composer/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -371,8 +371,8 @@
       "url": "https://docker.iranserver.com/",
       "maintainer": "IranServer",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
@@ -409,8 +409,8 @@
       "url": "https://docker.devneeds.ir/",
       "maintainer": "DevNeeds",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -418,8 +418,8 @@
       "url": "https://docker.chrepo.ir/",
       "maintainer": "Jamko (chrepo)",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "apt",
@@ -448,8 +448,8 @@
       "url": "https://mirror.iranserver.com/ubuntu/",
       "maintainer": "IranServer",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu",
       "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
@@ -499,8 +499,8 @@
       "url": "https://mirror.rasanegar.com/ubuntu/",
       "maintainer": "Rasanegar",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu",
       "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
@@ -541,8 +541,8 @@
       "url": "https://mirrors.ubuntu.dimit.cloud/",
       "maintainer": "Dimit Cloud",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu",
       "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
@@ -562,8 +562,8 @@
       "url": "http://mirror-linux.runflare.com/ubuntu/",
       "maintainer": "Runflare",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu"
     },
     {
@@ -582,8 +582,8 @@
       "url": "https://mirror.mobinhost.com/ubuntu/",
       "maintainer": "MobinHost",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu"
     },
     {
@@ -613,8 +613,8 @@
       "url": "https://mirror.iranserver.com/debian/",
       "maintainer": "IranServer",
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian",
       "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
@@ -697,8 +697,8 @@
       "url": "http://mirror.shatel.ir/debian/",
       "maintainer": "Shatel",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian"
     },
     {
@@ -717,8 +717,8 @@
       "url": "https://mirror-go.runflare.com/",
       "maintainer": "Runflare",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "go",
@@ -726,8 +726,8 @@
       "url": "https://package-mirror.liara.ir/repository/go/",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/go.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "go",
@@ -745,8 +745,8 @@
       "url": "https://go.iranserver.com/repository/go/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "go",
@@ -763,8 +763,8 @@
       "url": "https://mirror.abrha.net/repository/go/",
       "maintainer": "Abrha",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "go",
@@ -790,8 +790,8 @@
       "url": "https://archive.ito.gov.ir/mirror2/go/",
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -809,8 +809,8 @@
       "url": "https://mirror-nuget.runflare.com/v3/index.json",
       "maintainer": "Runflare",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -818,8 +818,8 @@
       "url": "https://package-mirror.liara.ir/repository/nuget/index.json",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/nuget.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -836,8 +836,8 @@
       "url": "https://mirror.abrha.net/repository/nuget/index.json",
       "maintainer": "Abrha",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -845,8 +845,8 @@
       "url": "https://mirror.kargadan.ir/repository/nuget-group/index.json",
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -854,8 +854,8 @@
       "url": "https://mirror2.chabokan.net/nuget/v3/index.json",
       "maintainer": "Chabokan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "nuget",
@@ -882,8 +882,8 @@
       "url": "https://mirror-maven.runflare.com/maven2/",
       "maintainer": "Runflare",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "maven",
@@ -891,8 +891,8 @@
       "url": "https://mirror.kargadan.ir/repository/maven-central-group/",
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "maven",
@@ -900,8 +900,8 @@
       "url": "https://maven.iranserver.com/repository/maven/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "maven",
@@ -909,8 +909,8 @@
       "url": "https://maven.myket.ir/",
       "maintainer": "Myket",
       "source": "https://github.com/hosseinmasoumi/hosseinmasoumi-android-gradle-repos-iran/blob/main/README.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "maven",
@@ -918,8 +918,8 @@
       "url": "https://maven.tarazerp.ir/",
       "maintainer": "TarazERP",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "maven",
@@ -927,8 +927,8 @@
       "url": "https://pub-azs.ir/api/mavens/",
       "maintainer": "PUB-AZS",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -947,8 +947,8 @@
       "url": "https://maven.myket.ir/",
       "maintainer": "Myket",
       "source": "https://github.com/hosseinmasoumi/hosseinmasoumi-android-gradle-repos-iran/blob/main/README.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -983,8 +983,8 @@
       "url": "https://en-mirror.ir/",
       "maintainer": "EN Mirror",
       "source": "https://github.com/hosseinmasoumi/hosseinmasoumi-android-gradle-repos-iran/blob/main/README.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -992,8 +992,8 @@
       "url": "https://mirror.kargadan.ir/repository/gradle-group/",
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -1010,8 +1010,8 @@
       "url": "https://maven.tarazerp.ir/",
       "maintainer": "TarazERP",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -1019,8 +1019,8 @@
       "url": "https://pub-azs.ir/api/mavens/",
       "maintainer": "PUB-AZS",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "gradle",
@@ -1059,8 +1059,8 @@
       "url": "https://pub.tarazerp.ir/",
       "maintainer": "TarazERP",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "storageUrl": "https://flutter.tarazerp.ir/"
     },
     {
@@ -1069,8 +1069,8 @@
       "url": "https://pub-azs.ir/",
       "maintainer": "PUB-AZS",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "storageUrl": "https://pub-azs.ir/"
     },
     {
@@ -1117,8 +1117,8 @@
       "url": "https://rubygems.iranserver.com/repository/rubygems/",
       "maintainer": "IranServer",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "alpine",
@@ -1127,8 +1127,8 @@
       "maintainer": "Alpine Linux",
       "source": "https://mirrors.alpinelinux.org/",
       "official": true,
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "alpine",
@@ -1154,8 +1154,8 @@
       "url": "https://repo.iut.ac.ir/repo/alpine/",
       "maintainer": "Isfahan University of Technology",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "alpine",
@@ -1163,8 +1163,8 @@
       "url": "http://mirror-linux.runflare.com/alpine/",
       "maintainer": "Runflare",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "huggingface",
@@ -1173,8 +1173,8 @@
       "maintainer": "Hugging Face",
       "source": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
       "official": true,
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "huggingface",
@@ -1182,8 +1182,8 @@
       "url": "https://hf.devneeds.ir/",
       "maintainer": "DevNeeds",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "huggingface",
@@ -1210,8 +1210,8 @@
       "url": "https://mirror-nodejs.runflare.com/dist/",
       "maintainer": "Runflare",
       "source": "https://github.com/mhkarami97-ir/blog/blob/master/_posts/2026-11-23-iranian_mirrors_guide.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "node",

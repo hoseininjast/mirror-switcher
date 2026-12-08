@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Source for docs/social-preview.png (GitHub social preview, 1280x640). Render:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --window-size=1280,640 --screenshot=docs/social-preview.png docs/social-preview.html -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+  body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+    background-image:radial-gradient(circle at 12% 18%,rgba(20,184,166,.22),transparent 45%),radial-gradient(circle at 92% 90%,rgba(79,70,229,.28),transparent 50%)}
+  .wrap{position:absolute;inset:0;padding:72px 88px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+  .head{display:flex;align-items:center;gap:32px}
+  .head img{width:136px;height:136px}
+  h1{margin:0;font-size:84px;letter-spacing:-2px;font-weight:800}
+  p{margin:0;font-size:33px;line-height:1.35;color:#9da7b3;max-width:1080px}
+  p b{color:#e6edf3;font-weight:600}
+  .cmd{font-family:"SF Mono",Menlo,monospace;font-size:30px;background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px 24px;width:max-content}
+  .cmd span{color:#14b8a6}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips i{font-style:normal;font-size:21px;padding:7px 15px;border-radius:999px;background:#161b22;border:1px solid #30363d;color:#c9d1d9}
+</style></head><body><div class="wrap">
+  <div class="head"><img src="logo.svg" alt=""><h1>mirror-switcher</h1></div>
+  <p>One command moves <b>18 package managers</b> to mirrors that work from your network. Built for developers in Iran.</p>
+  <div class="cmd"><span>$</span> npx mirror-switcher auto</div>
+  <div class="chips"><i>npm</i><i>yarn</i><i>pnpm</i><i>pip</i><i>composer</i><i>go</i><i>cargo</i><i>gem</i><i>bundler</i><i>nuget</i><i>maven</i><i>gradle</i><i>flutter</i><i>huggingface</i><i>nvm</i><i>docker</i><i>apt</i><i>alpine</i></div>
+</div></body></html>

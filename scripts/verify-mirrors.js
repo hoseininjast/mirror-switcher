@@ -18,7 +18,7 @@ const write = process.argv.includes('--write');
 const timeoutArg = process.argv.find((a) => a.startsWith('--timeout='));
 const timeout = timeoutArg ? Number(timeoutArg.split('=')[1]) : 8000;
 
-const adapterFor = (tool) => TOOLS.find((t) => t.id === tool);
+const adapterFor = (tool) => TOOLS.find((t) => (t.registry || t.id) === tool);
 
 async function main() {
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
