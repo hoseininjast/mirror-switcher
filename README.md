@@ -1,21 +1,48 @@
-# mirror-switcher
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hoseininjast/mirror-switcher/main/docs/logo.svg" alt="mirror-switcher logo" width="112" height="112">
+</p>
 
-**English** · [فارسی](README.fa.md)
+<h1 align="center">mirror-switcher</h1>
 
-Switch npm, yarn, pnpm, pip, composer, Docker and apt to package mirrors that
-actually work from your network, with one command. It was built for developers
-in Iran, where the official registries are often slow, blocked or sanctioned.
+<p align="center">
+  <b>One command to move npm, yarn, pnpm, pip, composer, Docker and apt to mirrors that work from your network.</b><br>
+  Built for developers in Iran, where the official registries are often slow, blocked or sanctioned.
+</p>
+
+<p align="center"><b>English</b> · <a href="README.fa.md">فارسی</a></p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/mirror-switcher"><img alt="npm version" src="https://img.shields.io/npm/v/mirror-switcher?color=14b8a6&logo=npm&label=npm"></a>
+  <a href="https://www.npmjs.com/package/mirror-switcher"><img alt="npm downloads" src="https://img.shields.io/npm/dm/mirror-switcher?color=0ea5e9&label=downloads"></a>
+  <a href="https://github.com/hoseininjast/mirror-switcher/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/hoseininjast/mirror-switcher/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
+  <img alt="Node.js 18+" src="https://img.shields.io/node/v/mirror-switcher?color=339933&logo=nodedotjs&logoColor=white">
+  <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-4f46e5">
+  <img alt="no telemetry" src="https://img.shields.io/badge/telemetry-none-4f46e5">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/hoseininjast/mirror-switcher?color=6366f1"></a>
+</p>
+
+<p align="center">
+  <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white">
+  <img alt="Yarn" src="https://img.shields.io/badge/Yarn-2C8EBB?style=for-the-badge&logo=yarn&logoColor=white">
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white">
+  <img alt="pip" src="https://img.shields.io/badge/pip-3775A9?style=for-the-badge&logo=pypi&logoColor=white">
+  <img alt="Composer" src="https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
+  <img alt="Debian" src="https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white">
+</p>
 
 ```sh
 npx mirror-switcher auto
 ```
 
-<!-- Demo GIF placeholder: record `mirror-switcher test npm` + `mirror-switcher auto`
-     and save it as docs/demo.gif, then replace this comment with:
-     ![mirror-switcher demo](docs/demo.gif) -->
-> 🎬 _Demo GIF coming soon._
+<p align="center">
+  <img alt="mirror-switcher testing npm mirrors and switching to the fastest one" src="https://raw.githubusercontent.com/hoseininjast/mirror-switcher/main/docs/demo.svg" width="760">
+</p>
 
-## What it does
+<p align="center"><sub>Real results from a connection in Iran, December 2026.</sub></p>
+
+## ✨ What it does
 
 - **Tests mirrors from your connection.** It sends one small request to each
   mirror and shows a ranked table: HTTP status, latency, and whether it timed out.
@@ -29,7 +56,7 @@ npx mirror-switcher auto
 - **No telemetry.** The only network requests are the mirror probes. It has no
   runtime dependencies.
 
-## Install
+## 📦 Install
 
 Requires Node.js 18 or newer. There is nothing to install: run it with `npx`:
 
@@ -46,7 +73,7 @@ npm install -g mirror-switcher
 > If npmjs.org itself is unreachable, add a mirror just for this one command:
 > `npx --registry=https://mirror-npm.runflare.com/ mirror-switcher auto`
 
-## Usage
+## 🚀 Usage
 
 ```text
 mirror-switcher status                  show installed tools and their current registry
@@ -67,7 +94,7 @@ Tools: `npm`, `yarn`, `pnpm`, `pip`, `composer`, `docker`, `apt`
 | `--mirrors <file>` | Use your own mirror list instead of the bundled `mirrors.json`. |
 | `--json` | Machine-readable output for `status`, `test` and `list`. |
 
-### Examples
+### 💡 Examples
 
 ```sh
 # Which mirrors work right now, fastest first?
@@ -104,7 +131,7 @@ npm: probing mirrors (timeout 5000 ms)...
 
 _Your results depend on your network: run `test` yourself._
 
-### Docker and apt (root)
+### 🔐 Docker and apt (root)
 
 ```text
 $ mirror-switcher use docker liara
@@ -129,7 +156,7 @@ Running it with `sudo` instead edits the file directly. For apt, only the main
 Ubuntu/Debian archive is replaced. Security updates, `ports.ubuntu.com` and
 third-party repositories (Docker, PPAs, …) are left alone.
 
-## Which files are changed
+## 🗂 Which files are changed
 
 | Tool | File | Setting |
 | --- | --- | --- |
@@ -145,7 +172,7 @@ third-party repositories (Docker, PPAs, …) are left alone.
 `status` warns you when an environment variable such as `PIP_INDEX_URL` or
 `NPM_CONFIG_REGISTRY` overrides the file.
 
-### Backups and reset
+### 💾 Backups and reset
 
 Before every change, the current file is copied to
 `~/.mirror-switcher/backups/<tool>/` (set `MIRROR_SWITCHER_HOME` to use another
@@ -153,7 +180,7 @@ folder). The first backup for each tool is remembered as the *original*.
 `mirror-switcher reset [tool]` restores it. If the file did not exist before,
 reset deletes it.
 
-## The mirror list
+## 🪞 The mirror list
 
 All mirrors live in [`mirrors.json`](mirrors.json), which anyone can edit.
 Each entry has the tool, a short name, the URL, the maintainer, a link to the
@@ -172,7 +199,7 @@ use providers you trust. npm, yarn and pnpm still check downloaded packages
 against the integrity hashes in your lockfile. pip only does that when you
 use `--require-hashes`.
 
-## Contributing
+## 🤝 Contributing
 
 New mirror, broken mirror, or a fix? See [CONTRIBUTING.md](CONTRIBUTING.md), or
 open an issue with the *New mirror* or *Broken mirror* template.
@@ -183,6 +210,6 @@ npm test
 npm run validate:mirrors
 ```
 
-## License
+## 📄 License
 
 [MIT](LICENSE)

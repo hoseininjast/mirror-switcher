@@ -1,26 +1,50 @@
-<div dir="rtl">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hoseininjast/mirror-switcher/main/docs/logo.svg" alt="mirror-switcher logo" width="112" height="112">
+</p>
 
-# mirror-switcher
+<h1 align="center">mirror-switcher</h1>
 
-[English](README.md) · **فارسی**
+<p align="center" dir="rtl">
+  <b>با یک دستور، npm، yarn، pnpm، pip، composer، داکر و apt را روی میرورهایی بگذارید که از اینترنت شما کار می‌کنند.</b><br>
+  ساخته‌شده برای برنامه‌نویس‌های ایرانی که مخزن‌های رسمی برایشان کند، فیلتر یا تحریم است.
+</p>
 
-با یک دستور، npm، yarn، pnpm، pip، composer، داکر و apt را روی میرورهایی تنظیم کنید که از
-اینترنت خود شما واقعاً کار می‌کنند. این ابزار برای برنامه‌نویس‌های ایرانی ساخته شده است که
-مخزن‌های رسمی برایشان کند، فیلتر یا تحریم است.
+<p align="center"><a href="README.md">English</a> · <b>فارسی</b></p>
 
-</div>
+<p align="center">
+  <a href="https://www.npmjs.com/package/mirror-switcher"><img alt="npm version" src="https://img.shields.io/npm/v/mirror-switcher?color=14b8a6&logo=npm&label=npm"></a>
+  <a href="https://www.npmjs.com/package/mirror-switcher"><img alt="npm downloads" src="https://img.shields.io/npm/dm/mirror-switcher?color=0ea5e9&label=downloads"></a>
+  <a href="https://github.com/hoseininjast/mirror-switcher/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/hoseininjast/mirror-switcher/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
+  <img alt="Node.js 18+" src="https://img.shields.io/node/v/mirror-switcher?color=339933&logo=nodedotjs&logoColor=white">
+  <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-4f46e5">
+  <img alt="no telemetry" src="https://img.shields.io/badge/telemetry-none-4f46e5">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/hoseininjast/mirror-switcher?color=6366f1"></a>
+</p>
+
+<p align="center">
+  <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white">
+  <img alt="Yarn" src="https://img.shields.io/badge/Yarn-2C8EBB?style=for-the-badge&logo=yarn&logoColor=white">
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white">
+  <img alt="pip" src="https://img.shields.io/badge/pip-3775A9?style=for-the-badge&logo=pypi&logoColor=white">
+  <img alt="Composer" src="https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
+  <img alt="Debian" src="https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white">
+</p>
 
 ```sh
 npx mirror-switcher auto
 ```
 
+<p align="center">
+  <img alt="mirror-switcher testing npm mirrors and switching to the fastest one" src="https://raw.githubusercontent.com/hoseininjast/mirror-switcher/main/docs/demo.svg" width="760">
+</p>
+
+<p align="center" dir="rtl"><sub>نتیجه‌ی واقعی از یک اینترنت داخل ایران، دسامبر ۲۰۲۶.</sub></p>
+
 <div dir="rtl">
 
-<!-- جای GIF نمایشی: پس از ضبط، فایل را در docs/demo.gif بگذارید و این توضیح را با
-     ![mirror-switcher demo](docs/demo.gif) جایگزین کنید -->
-> 🎬 _GIF نمایشی به‌زودی اضافه می‌شود._
-
-## چه کار می‌کند
+## ✨ چه کار می‌کند
 
 - **میرورها را از اینترنت شما تست می‌کند.** به هر میرور یک درخواست کوچک می‌فرستد و جدولی
   مرتب‌شده نشان می‌دهد: کد HTTP، تأخیر (latency) و این‌که پاسخ داده یا نه.
@@ -34,7 +58,7 @@ npx mirror-switcher auto
 - **بدون تله‌متری.** تنها درخواست‌های شبکه، تست میرورها هستند. هیچ وابستگی (dependency)
   زمان اجرا ندارد.
 
-## نصب
+## 📦 نصب
 
 Node.js نسخه‌ی ۱۸ یا بالاتر لازم است. نصب لازم نیست؛ با `npx` اجرا کنید:
 
@@ -66,7 +90,7 @@ npx --registry=https://mirror-npm.runflare.com/ mirror-switcher auto
 
 <div dir="rtl">
 
-## استفاده
+## 🚀 استفاده
 
 </div>
 
@@ -91,7 +115,7 @@ mirror-switcher list [tool]             فهرست میرورهای mirrors.json
 | `--mirrors <file>` | استفاده از فهرست میرور خودتان به‌جای `mirrors.json`. |
 | `--json` | خروجی JSON برای `status`، `test` و `list`. |
 
-### مثال‌ها
+### 💡 مثال‌ها
 
 </div>
 
@@ -114,7 +138,7 @@ mirror-switcher reset
 
 <div dir="rtl">
 
-### داکر و apt (نیاز به root)
+### 🔐 داکر و apt (نیاز به root)
 
 فایل‌های `/etc/docker/daemon.json` و `/etc/apt/...` فقط با root قابل تغییرند. اگر بدون
 sudo اجرا کنید، mirror-switcher از فایل فعلی بکاپ می‌گیرد، نسخه‌ی جدید را در
@@ -132,7 +156,7 @@ sudo systemctl restart docker
 اگر با `sudo` اجرا کنید، فایل مستقیم ویرایش می‌شود. در apt فقط آرشیو اصلی اوبونتو/دبیان
 عوض می‌شود. مخزن امنیتی، `ports.ubuntu.com` و مخزن‌های دیگر (داکر، PPA و …) دست نمی‌خورند.
 
-## کدام فایل‌ها تغییر می‌کنند
+## 🗂 کدام فایل‌ها تغییر می‌کنند
 
 | ابزار | فایل |
 | --- | --- |
@@ -144,16 +168,16 @@ sudo systemctl restart docker
 | docker | لینوکس: `/etc/docker/daemon.json`، Docker Desktop: `~/.docker/daemon.json` |
 | apt | `/etc/apt/sources.list.d/ubuntu.sources` یا `debian.sources` یا `/etc/apt/sources.list` |
 
-جزئیات کامل در [README انگلیسی](README.md#which-files-are-changed) آمده است.
+جزئیات کامل در [README انگلیسی](README.md#-which-files-are-changed) آمده است.
 
-### بکاپ و reset
+### 💾 بکاپ و reset
 
 قبل از هر تغییر، فایل فعلی در `~/.mirror-switcher/backups/<tool>/` کپی می‌شود (با متغیر
 `MIRROR_SWITCHER_HOME` می‌توانید پوشه را عوض کنید). اولین بکاپ هر ابزار «نسخه‌ی اصلی» حساب
 می‌شود و `mirror-switcher reset` همان را برمی‌گرداند. اگر فایل از اول وجود نداشته، reset آن را
 پاک می‌کند.
 
-## فهرست میرورها
+## 🪞 فهرست میرورها
 
 همه‌ی میرورها در [`mirrors.json`](mirrors.json) هستند و هر کسی می‌تواند ویرایشش کند. هر
 مورد شامل ابزار، نام کوتاه، آدرس، نگه‌دارنده، لینک منبع و `verified` / `lastVerified` است.
@@ -170,12 +194,12 @@ sudo systemctl restart docker
 سرویس‌دهنده‌هایی استفاده کنید که به آن‌ها اعتماد دارید. npm، yarn و pnpm بسته‌ها را با هش‌های
 lockfile بررسی می‌کنند؛ pip فقط با `--require-hashes` این کار را می‌کند.
 
-## مشارکت
+## 🤝 مشارکت
 
 میرور جدید، میرور خراب یا اصلاحیه؟ [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید یا با قالب
 *New mirror* یا *Broken mirror* یک Issue باز کنید.
 
-## مجوز
+## 📄 مجوز
 
 [MIT](LICENSE)
 
