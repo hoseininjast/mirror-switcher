@@ -187,3 +187,12 @@ test('use npm default goes back to the official registry', async () => {
   assert.equal(r.code, 0, r.err);
   assert.equal(fs.readFileSync(npmrc(home), 'utf8'), 'a=1\n');
 });
+
+test('choosing the official registry with no config file creates nothing', async () => {
+  const home = tmpdir();
+  const r = await cli(['auto'], { home, installed: ['npm', 'pip'], working: { npmjs: 5, pypi: 5 } });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /Already using npmjs/);
+  assert.equal(fs.existsSync(npmrc(home)), false);
+  assert.equal(fs.existsSync(path.join(home, '.config', 'pip', 'pip.conf')), false);
+});

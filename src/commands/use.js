@@ -41,7 +41,8 @@ async function useOne(ctx, adapter, mirrorName, cache) {
   const file = adapter.configFile(ctx);
   const { content, error } = readConfig(file);
   if (error) throw new UserError(error);
-  const after = adapter.writeUrl(content, mirror, { ...ctx, file });
+  // No config file and the official registry chosen: that is already the default.
+  const after = content == null && mirror.official ? null : adapter.writeUrl(content, mirror, { ...ctx, file });
   const res = applyChange(ctx, adapter.id, file, content, after);
   if (res.status === 'unchanged') {
     ctx.out(`  Already using ${mirror.name} (${file}). Nothing to do.`);
