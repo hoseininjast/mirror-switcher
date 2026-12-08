@@ -226,6 +226,15 @@
       "lastVerified": null
     },
     {
+      "tool": "pip",
+      "name": "hamravesh",
+      "url": "https://mirror.hamdocker.ir/artifactory/api/pypi/pypi/simple/",
+      "maintainer": "Hamravesh",
+      "source": "https://mirror.hamdocker.ir/artifactory/api/repositories",
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
       "tool": "composer",
       "name": "packagist",
       "url": "https://repo.packagist.org/",
@@ -867,6 +876,15 @@
       "lastVerified": null
     },
     {
+      "tool": "nuget",
+      "name": "hamravesh",
+      "url": "https://mirror.hamdocker.ir/artifactory/api/nuget/v3/nuget/index.json",
+      "maintainer": "Hamravesh",
+      "source": "https://mirror.hamdocker.ir/artifactory/api/repositories",
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
       "tool": "maven",
       "name": "central",
       "url": "https://repo.maven.apache.org/maven2/",
@@ -927,6 +945,15 @@
       "url": "https://pub-azs.ir/api/mavens/",
       "maintainer": "PUB-AZS",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/android-fix/android-fix.sh",
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "tool": "maven",
+      "name": "hamravesh",
+      "url": "https://mirror.hamdocker.ir/artifactory/gradle/",
+      "maintainer": "Hamravesh",
+      "source": "https://mirror.hamdocker.ir/artifactory/api/repositories",
       "verified": true,
       "lastVerified": "2026-12-08"
     },
