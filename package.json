@@ -1,6 +1,6 @@
 {
   "name": "mirror-switcher",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Switch npm, yarn, pnpm, pip, composer, docker and apt to working mirrors (built for developers in Iran).",
   "keywords": [
     "mirror",
