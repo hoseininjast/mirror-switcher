@@ -12,7 +12,7 @@ body:
     id: tool
     attributes:
       label: Tool
-      options: [npm / yarn / pnpm, pip, composer, docker, apt (Ubuntu), apt (Debian)]
+      options: [npm / yarn / pnpm, pip, composer, go, cargo, gem / bundler, nuget, maven, gradle / android, flutter / dart, huggingface, node (nvm), docker, apt (Ubuntu), apt (Debian), alpine]
     validations:
       required: true
   - type: input

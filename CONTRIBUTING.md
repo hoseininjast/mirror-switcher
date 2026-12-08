@@ -21,11 +21,21 @@ Iranian IP addresses.
 
    | tool | request | counts as working |
    | --- | --- | --- |
-   | npm | `GET <url>is-number` | 200 |
+   | npm (yarn, pnpm) | `GET <url>is-number` | 200 |
    | pip | `GET <url>pip/` | 200 |
    | composer | `GET <url>packages.json` | 200 |
+   | go | `GET <url>github.com/google/uuid/@v/list` | 200 |
+   | cargo | `GET <url>config.json` (sparse index) | 200 |
+   | gem (bundler) | `GET <url>specs.4.8.gz` | 200 |
+   | nuget | `GET <url>` (the v3 `index.json`) | 200 |
+   | maven | `GET <url>junit/junit/4.13.2/junit-4.13.2.pom` | 200 |
+   | gradle | `GET <url>androidx/annotation/annotation/1.7.0/annotation-1.7.0.pom` | 200 |
+   | flutter | `GET <url>api/packages/http` | 200 |
+   | huggingface | `GET <url>api/models/gpt2` | 200 |
+   | node (nvm) | `GET <url>index.json` | 200 |
    | docker | `GET <url>v2/` | 200 or 401 |
    | apt | `GET <url>dists/<codename>/Release` | 200 |
+   | alpine | `GET <url>latest-stable/main/x86_64/APKINDEX.tar.gz` | 200 |
 
 3. **Add an entry** to [`mirrors.json`](mirrors.json). Keep entries grouped by tool:
 
@@ -43,9 +53,10 @@ Iranian IP addresses.
 
    | field | rule |
    | --- | --- |
-   | `tool` | `npm` (also used by yarn and pnpm), `pip`, `composer`, `docker` or `apt` |
+   | `tool` | `npm` (also used by yarn and pnpm), `pip`, `composer`, `go`, `cargo`, `gem` (also bundler), `nuget`, `maven`, `gradle`, `flutter`, `huggingface`, `node` (nvm/fnm/n), `docker`, `apt` or `alpine` |
    | `name` | lowercase letters, digits and `-`; unique per tool. Users type it: `mirror-switcher use npm example` |
-   | `url` | exactly what goes into the tool's config, **ending with `/`**. pip: the `/simple/` index. docker: the registry root. apt: the archive root (the folder that contains `dists/`) |
+   | `url` | exactly what goes into the tool's config, **ending with `/`**. pip: the `/simple/` index. nuget: the v3 service index ending in `index.json`. cargo: the sparse index root (without `sparse+`). gradle: a repository that serves Google Maven *and* Maven Central. docker: the registry root. apt/alpine: the archive root (the folder that contains `dists/` or `v3.xx/`) |
+   | `storageUrl` | flutter only: `FLUTTER_STORAGE_BASE_URL`; `url` is `PUB_HOSTED_URL` |
    | `maintainer` | who runs it |
    | `source` | `https://` link that documents this URL |
    | `verified` | `true` only if **you** probed it and it worked |
