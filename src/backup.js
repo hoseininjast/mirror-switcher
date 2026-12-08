@@ -46,8 +46,10 @@ function timestamp(now = new Date()) {
 function backupFile(ctx, tool, file, content) {
   const dir = path.join(stateDir(ctx), 'backups', tool);
   fs.mkdirSync(dir, { recursive: true });
-  const backupPath = path.join(dir, `${timestamp(ctx.now ? ctx.now() : new Date())}__${path.basename(file)}${content == null ? '.absent' : ''}`);
-  fs.writeFileSync(backupPath, content == null ? '' : content);
+  const base = `${timestamp(ctx.now ? ctx.now() : new Date())}__${path.basename(file)}${content == null ? '.absent' : ''}`;
+  let backupPath = path.join(dir, base);
+  for (let n = 1; fs.existsSync(backupPath); n++) backupPath = path.join(dir, `${base}.${n}`);
+  fs.writeFileSync(backupPath, content == null ? '' : content, { flag: 'wx' });
   const state = loadState(ctx);
   let isOriginal = false;
   if (!state.originals[tool]) {
