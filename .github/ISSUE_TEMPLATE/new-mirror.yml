@@ -1,0 +1,50 @@
+name: New mirror
+description: Suggest a mirror to add to mirrors.json
+title: "[new mirror] "
+labels: ["mirror", "new-mirror"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A pull request that edits `mirrors.json` is even better; see CONTRIBUTING.md.
+        Please do not post your IP address.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [npm / yarn / pnpm, pip, composer, docker, apt (Ubuntu), apt (Debian)]
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Mirror URL
+      description: Exactly what goes into the config (pip `/simple/` index, apt archive root, docker registry root).
+      placeholder: https://npm.example.ir/
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Maintainer
+      placeholder: Example Hosting
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the page that documents this URL (provider docs or an official mirror list).
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Test result
+      description: Output of `npx mirror-switcher test <tool> --mirrors your-list.json`, or a curl to the probe path (see CONTRIBUTING.md).
+      render: text
+  - type: input
+    id: network
+    attributes:
+      label: Where did you test from?
+      placeholder: Tehran, MCI mobile
