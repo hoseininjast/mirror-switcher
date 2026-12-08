@@ -30,7 +30,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "validate:mirrors": "node scripts/validate-mirrors.js",
     "verify:mirrors": "node scripts/verify-mirrors.js"
   },
