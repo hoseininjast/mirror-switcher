@@ -18,8 +18,8 @@
       "url": "https://mirror-npm.runflare.com/",
       "maintainer": "Runflare",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -27,8 +27,8 @@
       "url": "https://package-mirror.liara.ir/repository/npm/",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/npm.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -37,7 +37,8 @@
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
       "tool": "npm",
@@ -45,8 +46,8 @@
       "url": "https://mirror.abrha.net/repository/npm/",
       "maintainer": "Abrha",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -54,8 +55,8 @@
       "url": "https://mirror.kargadan.ir/repository/npm-group/",
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -63,9 +64,8 @@
       "url": "https://mirror2.chabokan.net/npm/",
       "maintainer": "Chabokan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null,
-      "notes": "Some third-party listings show a /registry/npm/ path instead; confirm which one works."
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "npm",
@@ -74,7 +74,8 @@
       "maintainer": "Pardisco",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
     {
       "tool": "pip",
@@ -92,8 +93,8 @@
       "url": "https://mirror-pypi.runflare.com/simple/",
       "maintainer": "Runflare",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -101,8 +102,8 @@
       "url": "https://package-mirror.liara.ir/repository/pypi/simple/",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/pypi.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -111,7 +112,8 @@
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
       "tool": "pip",
@@ -119,8 +121,8 @@
       "url": "https://mirror.abrha.net/repository/pypi/simple/",
       "maintainer": "Abrha",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -129,7 +131,8 @@
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
       "tool": "pip",
@@ -137,8 +140,8 @@
       "url": "https://mirror2.chabokan.net/pypi/simple/",
       "maintainer": "Chabokan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "pip",
@@ -147,7 +150,8 @@
       "maintainer": "Pardisco",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
     {
       "tool": "composer",
@@ -165,8 +169,8 @@
       "url": "https://mirror-composer.runflare.com/",
       "maintainer": "Runflare",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "composer",
@@ -174,8 +178,8 @@
       "url": "https://package-mirror.liara.ir/repository/composer/",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/composer.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "composer",
@@ -184,7 +188,8 @@
       "maintainer": "Iran Information Technology Organization (ITO)",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
       "tool": "composer",
@@ -192,8 +197,8 @@
       "url": "https://mirror.abrha.net/repository/composer/",
       "maintainer": "Abrha",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "composer",
@@ -201,8 +206,8 @@
       "url": "https://mirror.kargadan.ir/repository/composer-jamko/",
       "maintainer": "Kargadan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "composer",
@@ -210,8 +215,8 @@
       "url": "https://mirror2.chabokan.net/composer/",
       "maintainer": "Chabokan",
       "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -230,8 +235,8 @@
       "url": "https://docker-mirror.liara.ir/",
       "maintainer": "Liara",
       "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/docker.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -239,8 +244,8 @@
       "url": "https://docker.arvancloud.ir/",
       "maintainer": "ArvanCloud",
       "source": "https://github.com/AhmadRafiee/DevOps_Certification/blob/main/docker/configuration/docker_daemon_config.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -248,8 +253,8 @@
       "url": "https://hub.hamdocker.ir/",
       "maintainer": "Hamravesh",
       "source": "https://github.com/AhmadRafiee/DevOps_Certification/blob/main/docker/configuration/docker_daemon_config.md",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -257,8 +262,8 @@
       "url": "https://mirror-docker.runflare.com/",
       "maintainer": "Runflare",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -266,8 +271,8 @@
       "url": "https://docker.mobinhost.com/",
       "maintainer": "MobinHost",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -276,7 +281,8 @@
       "maintainer": "Focker",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: HTTP 503."
     },
     {
       "tool": "docker",
@@ -285,7 +291,8 @@
       "maintainer": "IranServer",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
       "tool": "docker",
@@ -294,7 +301,8 @@
       "maintainer": "IranRepo",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
       "verified": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "notes": "Failed from one network in Iran on 2026-12-08: ENOTFOUND (the host name did not resolve)."
     },
     {
       "tool": "docker",
@@ -302,8 +310,8 @@
       "url": "https://registry.docker.ir/",
       "maintainer": "ParsPack",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "docker",
@@ -311,8 +319,8 @@
       "url": "https://docker.kernel.ir/",
       "maintainer": "Kernel.ir",
       "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
-      "verified": false,
-      "lastVerified": null
+      "verified": true,
+      "lastVerified": "2026-12-08"
     },
     {
       "tool": "apt",
@@ -331,10 +339,9 @@
       "url": "https://ir.archive.ubuntu.com/ubuntu/",
       "maintainer": "HostBaran (Ubuntu country mirror)",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -345,7 +352,7 @@
       "verified": false,
       "lastVerified": null,
       "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
       "tool": "apt",
@@ -353,10 +360,9 @@
       "url": "https://ubuntu.mobinhost.com/ubuntu/",
       "maintainer": "MobinHost",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -364,8 +370,8 @@
       "url": "https://ubuntu.pishgaman.net/ubuntu/",
       "maintainer": "Pishgaman",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "ubuntu"
     },
     {
@@ -374,10 +380,9 @@
       "url": "https://mirror.arvancloud.ir/ubuntu/",
       "maintainer": "ArvanCloud",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -385,10 +390,9 @@
       "url": "https://mirror.famaserver.com/archive/",
       "maintainer": "FamaServer",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -399,7 +403,7 @@
       "verified": false,
       "lastVerified": null,
       "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
       "tool": "apt",
@@ -407,10 +411,9 @@
       "url": "https://repo.linuxmirrors.ir/ubuntu/",
       "maintainer": "LinuxMirrors.ir",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -418,10 +421,9 @@
       "url": "https://ubuntu.pars.host/",
       "maintainer": "Pars.host",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -432,7 +434,7 @@
       "verified": false,
       "lastVerified": null,
       "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "notes": "Failed from one network in Iran on 2026-12-08: HTTP 404 (the URL may have moved)."
     },
     {
       "tool": "apt",
@@ -443,7 +445,7 @@
       "verified": false,
       "lastVerified": null,
       "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
     {
       "tool": "apt",
@@ -451,10 +453,9 @@
       "url": "http://repo.iut.ac.ir/repo/Ubuntu/",
       "maintainer": "Isfahan University of Technology",
       "source": "https://launchpad.net/ubuntu/+archivemirrors",
-      "verified": false,
-      "lastVerified": null,
-      "distro": "ubuntu",
-      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
     },
     {
       "tool": "apt",
@@ -463,10 +464,9 @@
       "maintainer": "Debian Project",
       "source": "https://www.debian.org/mirror/list",
       "official": true,
-      "verified": false,
-      "lastVerified": null,
-      "distro": "debian",
-      "notes": "Could not be probed from the maintainer network used for the first release."
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "debian"
     },
     {
       "tool": "apt",
@@ -474,8 +474,8 @@
       "url": "https://mirror.arvancloud.ir/debian/",
       "maintainer": "ArvanCloud",
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian"
     },
     {
@@ -486,7 +486,8 @@
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
       "verified": false,
       "lastVerified": null,
-      "distro": "debian"
+      "distro": "debian",
+      "notes": "Failed from one network in Iran on 2026-12-08: timeout after 5000 ms."
     },
     {
       "tool": "apt",
@@ -494,8 +495,8 @@
       "url": "http://repo.iut.ac.ir/repo/debian/",
       "maintainer": "Isfahan University of Technology",
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian"
     },
     {
@@ -504,8 +505,8 @@
       "url": "https://ir.debian.sindad.cloud/debian/",
       "maintainer": "Sindad",
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian"
     },
     {
@@ -516,7 +517,8 @@
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
       "verified": false,
       "lastVerified": null,
-      "distro": "debian"
+      "distro": "debian",
+      "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
     {
       "tool": "apt",
@@ -526,7 +528,8 @@
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
       "verified": false,
       "lastVerified": null,
-      "distro": "debian"
+      "distro": "debian",
+      "notes": "Failed from one network in Iran on 2026-12-08: ECONNRESET."
     },
     {
       "tool": "apt",
@@ -536,7 +539,8 @@
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
       "verified": false,
       "lastVerified": null,
-      "distro": "debian"
+      "distro": "debian",
+      "notes": "Failed from one network in Iran on 2026-12-08: HTTP 404 (the URL may have moved)."
     },
     {
       "tool": "apt",
@@ -544,8 +548,8 @@
       "url": "https://repo.abrha.net/debian/",
       "maintainer": "Abrha",
       "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
-      "verified": false,
-      "lastVerified": null,
+      "verified": true,
+      "lastVerified": "2026-12-08",
       "distro": "debian"
     }
   ]
