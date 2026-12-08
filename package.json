@@ -1,6 +1,6 @@
 {
   "name": "mirror-switcher",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Switch npm, yarn, pnpm, pip, Go, Cargo, Gradle/Android, Maven, Flutter, NuGet, RubyGems, Docker, apt, Alpine and more to working mirrors (built for developers in Iran).",
   "keywords": [
     "mirror",
