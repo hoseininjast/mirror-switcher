@@ -17,7 +17,8 @@ Usage:
   mirror-switcher reset [tool]            restore the config from before the first change
   mirror-switcher list [tool]             list the mirrors in mirrors.json
 
-Tools: npm, yarn, pnpm, pip, composer, docker, apt
+Tools: npm, yarn, pnpm, nvm, pip, huggingface, composer, go, cargo, gem,
+       bundler, nuget, maven, gradle, flutter, docker, apt, alpine
 
 Options:
   -n, --dry-run        show which files would change and how, write nothing

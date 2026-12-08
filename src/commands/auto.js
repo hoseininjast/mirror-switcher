@@ -7,7 +7,7 @@ async function auto(ctx) {
   const c = ctx.colors;
   const tools = detectedTools(ctx);
   if (!tools.length) {
-    ctx.out('No supported tools found on PATH (npm, yarn, pnpm, pip, composer, docker, apt).');
+    ctx.out('No supported tools found. Run `mirror-switcher status` to see what is checked.');
     return 1;
   }
   ctx.out(`Detected: ${tools.map((t) => t.id).join(', ')}`);
