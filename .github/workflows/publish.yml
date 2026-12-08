@@ -1,18 +1,33 @@
 name: Publish to npm
 
-# Runs on every push to main (and on version tags such as v0.1.0, or by hand).
-# It publishes only when the version in package.json is not on npm yet, so to
-# release: bump "version" in package.json and push to main.
+# Every push to main that changes a file shipped in the package publishes a new
+# version to npm and tags it (vX.Y.Z) on GitHub. Nothing is committed back to
+# main, so package.json "version" is the base, not the latest release:
+#   - package.json version newer than npm -> published as is (manual minor/major bump)
+#   - otherwise                           -> npm's latest version + 1 patch
 # Needs the repository secret NPM_TOKEN (an npm access token with publish rights).
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths:
+      - 'bin/**'
+      - 'src/**'
+      - 'mirrors.json'
+      - 'mirrors.schema.json'
+      - 'README.md'
+      - 'README.fa.md'
+      - 'LICENSE'
+      - 'package.json'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to push the release tag
   id-token: write # for npm provenance
+
+# Two quick pushes must not race for the same version number.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -27,27 +42,7 @@ jobs:
       - run: npm ci
       - run: npm run validate:mirrors
       - run: npm test
-      - name: Check that the tag matches package.json
-        if: github.ref_type == 'tag'
-        run: |
-          version="$(node -p "require('./package.json').version")"
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match package.json version $version" >&2
-            exit 1
-          fi
-      - name: Skip if this version is already on npm
-        id: check
-        run: |
-          name="$(node -p "require('./package.json').name")"
-          version="$(node -p "require('./package.json').version")"
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version is already published; nothing to do."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
       - name: Check that NPM_TOKEN is set
-        if: steps.check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -55,7 +50,25 @@ jobs:
             echo "Add an npm token as the repository secret NPM_TOKEN first." >&2
             exit 1
           fi
-      - if: steps.check.outputs.publish == 'true'
-        run: npm publish --provenance --access public
+      - name: Pick the next version
+        id: version
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          base="$(node -p "require('./package.json').version")"
+          latest="$(npm view "$name" version 2>/dev/null || echo 0.0.0)"
+          # shortcut: plain X.Y.Z only, no prerelease tags; add semver if those are ever needed.
+          next="$(node -e '
+            const [a, b] = process.argv.slice(1).map((v) => v.split(".").map(Number));
+            const newer = a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+            console.log((newer > 0 ? a : [b[0], b[1], b[2] + 1]).join("."));
+          ' "$base" "$latest")"
+          echo "package.json $base, npm $latest -> publishing $next"
+          npm version "$next" --no-git-tag-version --allow-same-version
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+      - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Tag the release
+        run: |
+          git tag "v${{ steps.version.outputs.next }}"
+          git push origin "v${{ steps.version.outputs.next }}"
