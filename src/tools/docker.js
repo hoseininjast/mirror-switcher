@@ -32,11 +32,13 @@ module.exports = {
   writeUrl(content, mirror, ctx) {
     const json = parse(content, ctx && ctx.file);
     if (mirror.official) delete json['registry-mirrors'];
-    else json['registry-mirrors'] = [mirror.url.replace(/\/+$/, '')];
+    else json['registry-mirrors'] = [mirror, ...((ctx && ctx.extraMirrors) || [])].map((m) => m.url.replace(/\/+$/, ''));
     return JSON.stringify(json, null, 2) + '\n';
   },
   // A registry answers /v2/ with 200, or 401 when it wants a token first.
   probe: () => ({ path: 'v2/', okStatus: [200, 401] }),
+  // `use docker` without a name keeps the 3 fastest as fallbacks.
+  maxMirrors: 3,
   afterChange(ctx) {
     if (ctx.platform === 'linux') return ['sudo systemctl restart docker'];
     return ['Restart Docker Desktop to apply the change.'];

@@ -21,7 +21,14 @@ async function pickMirror(adapter, ctx, name, cache) {
       + `Run \`mirror-switcher test ${adapter.id}\` to see the errors.`);
   }
   ctx.out(`  Fastest working mirror: ${ctx.colors.bold(best.mirror.name)} (${Math.round(best.ms)} ms)`);
-  return { mirror: best.mirror, probe: best };
+  // Docker accepts several registry mirrors and falls back in order.
+  let extra = [];
+  if (adapter.maxMirrors > 1 && !best.mirror.official) {
+    extra = results.filter((r) => r.ok && r !== best && !r.mirror.official)
+      .slice(0, adapter.maxMirrors - 1).map((r) => r.mirror);
+    if (extra.length) ctx.out(`  Fallbacks: ${extra.map((m) => m.name).join(', ')}`);
+  }
+  return { mirror: best.mirror, extra, probe: best };
 }
 
 /** Switch one tool. Returns the applyChange result plus the mirror used. */
@@ -33,7 +40,7 @@ async function useOne(ctx, adapter, mirrorName, cache) {
   }
   const det = detectTool(adapter, ctx);
   if (!det.installed) ctx.out(c.yellow(`  Warning: ${adapter.id} is ${det.reason}; writing its config anyway.`));
-  const { mirror } = await pickMirror(adapter, ctx, mirrorName, cache);
+  const { mirror, extra = [] } = await pickMirror(adapter, ctx, mirrorName, cache);
   if (!mirror.verified && !mirror.official) {
     ctx.out(c.yellow(`  Note: "${mirror.name}" is not verified in mirrors.json yet. Please report whether it works.`));
   }
@@ -42,7 +49,7 @@ async function useOne(ctx, adapter, mirrorName, cache) {
   const { content, error } = readConfig(file);
   if (error) throw new UserError(error);
   // No config file and the official registry chosen: that is already the default.
-  const after = content == null && mirror.official ? null : adapter.writeUrl(content, mirror, { ...ctx, file });
+  const after = content == null && mirror.official ? null : adapter.writeUrl(content, mirror, { ...ctx, file, extraMirrors: extra });
   const res = applyChange(ctx, adapter.id, file, content, after);
   if (res.status === 'unchanged') {
     ctx.out(`  Already using ${mirror.name} (${file}). Nothing to do.`);

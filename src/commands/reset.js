@@ -23,15 +23,18 @@ function resetOne(ctx, toolId) {
   }
   const { content, error } = readConfig(orig.file);
   if (error) throw new UserError(error);
+  const adapter = requireTool(toolId);
   ctx.out(`  Restoring the original from ${orig.backup}`);
-  const res = applyChange(ctx, toolId, orig.file, content, original);
+  // Tools that own only a block of a shared file (shell profiles) put back
+  // just that block, keeping everything else you changed since.
+  const target = adapter.restore ? adapter.restore(content, original, { ...ctx, file: orig.file }) : original;
+  const res = applyChange(ctx, toolId, orig.file, content, target);
   if (res.status === 'unchanged' || res.status === 'written') {
     backup.forgetOriginal(ctx, toolId);
     if (res.status === 'unchanged') ctx.out(`  ${orig.file} already matches the original.`);
   } else if (res.status === 'staged') {
     ctx.out(c.dim('  After running the command, run `mirror-switcher reset` again to clear the saved backup.'));
   }
-  const adapter = requireTool(toolId);
   if ((res.status === 'written' || res.status === 'staged') && adapter.afterChange) {
     ctx.out(c.yellow('  Then apply it:'));
     for (const cmd of adapter.afterChange(ctx)) ctx.out(`    ${c.cyan(cmd)}`);
