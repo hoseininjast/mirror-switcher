@@ -1,18 +1,45 @@
 'use strict';
-const npm = require('./npm');
-const yarn = require('./yarn');
-const pnpm = require('./pnpm');
-const pip = require('./pip');
-const composer = require('./composer');
-const docker = require('./docker');
-const apt = require('./apt');
+const TOOLS = [
+  require('./npm'),
+  require('./yarn'),
+  require('./pnpm'),
+  require('./pip'),
+  require('./composer'),
+  require('./go'),
+  require('./cargo'),
+  require('./gem'),
+  require('./bundler'),
+  require('./nuget'),
+  require('./maven'),
+  require('./gradle'),
+  require('./flutter'),
+  require('./nvm'),
+  require('./huggingface'),
+  require('./docker'),
+  require('./apt'),
+  require('./alpine'),
+];
 
-const TOOLS = [npm, yarn, pnpm, pip, composer, docker, apt];
+const ALIASES = {
+  pip3: 'pip', pypi: 'pip', python: 'pip',
+  packagist: 'composer', php: 'composer',
+  golang: 'go', goproxy: 'go',
+  rust: 'cargo', crates: 'cargo',
+  rubygems: 'gem', ruby: 'gem', bundle: 'bundler',
+  dotnet: 'nuget',
+  mvn: 'maven',
+  android: 'gradle',
+  dart: 'flutter', pub: 'flutter',
+  node: 'nvm', nodejs: 'nvm', fnm: 'nvm', n: 'nvm',
+  hf: 'huggingface',
+  'apt-get': 'apt', ubuntu: 'apt', debian: 'apt',
+  apk: 'alpine',
+};
 
 function getTool(id) {
   const key = String(id || '').toLowerCase();
-  const alias = { pip3: 'pip', pypi: 'pip', python: 'pip', packagist: 'composer', 'apt-get': 'apt' }[key] || key;
+  const alias = ALIASES[key] || key;
   return TOOLS.find((t) => t.id === alias) || null;
 }
 
-module.exports = { TOOLS, getTool };
+module.exports = { TOOLS, getTool, ALIASES };

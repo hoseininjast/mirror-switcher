@@ -43,10 +43,14 @@ function detectTool(adapter, ctx) {
   if (adapter.isAvailable && !adapter.isAvailable(ctx)) {
     return { installed: false, reason: 'not an Ubuntu/Debian system' };
   }
+  if (adapter.requireDetect && !adapter.detect(ctx)) {
+    return { installed: false, reason: `not an ${adapter.id} system` };
+  }
   for (const bin of adapter.bins) {
     const p = ctx.findBinary(bin);
     if (p) return { installed: true, bin: p };
   }
+  if (!adapter.requireDetect && adapter.detect && adapter.detect(ctx)) return { installed: true };
   return { installed: false, reason: 'not found on PATH' };
 }
 
