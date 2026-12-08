@@ -1,0 +1,552 @@
+{
+  "$schema": "./mirrors.schema.json",
+  "version": 1,
+  "mirrors": [
+    {
+      "tool": "npm",
+      "name": "npmjs",
+      "url": "https://registry.npmjs.org/",
+      "maintainer": "npm, Inc.",
+      "source": "https://docs.npmjs.com/cli/using-npm/registry",
+      "official": true,
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "tool": "npm",
+      "name": "runflare",
+      "url": "https://mirror-npm.runflare.com/",
+      "maintainer": "Runflare",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "npm",
+      "name": "liara",
+      "url": "https://package-mirror.liara.ir/repository/npm/",
+      "maintainer": "Liara",
+      "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/npm.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "npm",
+      "name": "ito",
+      "url": "https://archive.ito.gov.ir/npm/",
+      "maintainer": "Iran Information Technology Organization (ITO)",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "npm",
+      "name": "abrha",
+      "url": "https://mirror.abrha.net/repository/npm/",
+      "maintainer": "Abrha",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "npm",
+      "name": "kargadan",
+      "url": "https://mirror.kargadan.ir/repository/npm-group/",
+      "maintainer": "Kargadan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "npm",
+      "name": "chabokan",
+      "url": "https://mirror2.chabokan.net/npm/",
+      "maintainer": "Chabokan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null,
+      "notes": "Some third-party listings show a /registry/npm/ path instead; confirm which one works."
+    },
+    {
+      "tool": "npm",
+      "name": "pardisco",
+      "url": "https://mirrors.pardisco.co/npm/",
+      "maintainer": "Pardisco",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "pypi",
+      "url": "https://pypi.org/simple/",
+      "maintainer": "Python Software Foundation",
+      "source": "https://packaging.python.org/en/latest/guides/index-mirrors-and-caches/",
+      "official": true,
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "tool": "pip",
+      "name": "runflare",
+      "url": "https://mirror-pypi.runflare.com/simple/",
+      "maintainer": "Runflare",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "liara",
+      "url": "https://package-mirror.liara.ir/repository/pypi/simple/",
+      "maintainer": "Liara",
+      "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/pypi.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "ito",
+      "url": "https://archive.ito.gov.ir/python/",
+      "maintainer": "Iran Information Technology Organization (ITO)",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "abrha",
+      "url": "https://mirror.abrha.net/repository/pypi/simple/",
+      "maintainer": "Abrha",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "kargadan",
+      "url": "https://mirror.kargadan.ir/repository/pypi-group/simple/",
+      "maintainer": "Kargadan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "chabokan",
+      "url": "https://mirror2.chabokan.net/pypi/simple/",
+      "maintainer": "Chabokan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "pip",
+      "name": "pardisco",
+      "url": "https://mirrors.pardisco.co/pip/simple/",
+      "maintainer": "Pardisco",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "packagist",
+      "url": "https://repo.packagist.org/",
+      "maintainer": "Packagist",
+      "source": "https://packagist.org/mirrors",
+      "official": true,
+      "verified": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "tool": "composer",
+      "name": "runflare",
+      "url": "https://mirror-composer.runflare.com/",
+      "maintainer": "Runflare",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "liara",
+      "url": "https://package-mirror.liara.ir/repository/composer/",
+      "maintainer": "Liara",
+      "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/composer.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "ito",
+      "url": "https://archive.ito.gov.ir/composer/",
+      "maintainer": "Iran Information Technology Organization (ITO)",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "abrha",
+      "url": "https://mirror.abrha.net/repository/composer/",
+      "maintainer": "Abrha",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "kargadan",
+      "url": "https://mirror.kargadan.ir/repository/composer-jamko/",
+      "maintainer": "Kargadan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "composer",
+      "name": "chabokan",
+      "url": "https://mirror2.chabokan.net/composer/",
+      "maintainer": "Chabokan",
+      "source": "https://github.com/ShahinDadashpour/iran-dev-tools/blob/main/dev-mirrors/iran-dev-mirrors.sh",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "dockerhub",
+      "url": "https://registry-1.docker.io/",
+      "maintainer": "Docker, Inc.",
+      "source": "https://docs.docker.com/docker-hub/image-library/mirror/",
+      "official": true,
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "notes": "Selecting this removes registry-mirrors so Docker talks to Docker Hub directly."
+    },
+    {
+      "tool": "docker",
+      "name": "liara",
+      "url": "https://docker-mirror.liara.ir/",
+      "maintainer": "Liara",
+      "source": "https://github.com/liara-cloud/docs/blob/master/public/llms/mirrors/docker.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "arvancloud",
+      "url": "https://docker.arvancloud.ir/",
+      "maintainer": "ArvanCloud",
+      "source": "https://github.com/AhmadRafiee/DevOps_Certification/blob/main/docker/configuration/docker_daemon_config.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "hamdocker",
+      "url": "https://hub.hamdocker.ir/",
+      "maintainer": "Hamravesh",
+      "source": "https://github.com/AhmadRafiee/DevOps_Certification/blob/main/docker/configuration/docker_daemon_config.md",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "runflare",
+      "url": "https://mirror-docker.runflare.com/",
+      "maintainer": "Runflare",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "mobinhost",
+      "url": "https://docker.mobinhost.com/",
+      "maintainer": "MobinHost",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "focker",
+      "url": "https://focker.ir/",
+      "maintainer": "Focker",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "iranserver",
+      "url": "https://docker.iranserver.com/",
+      "maintainer": "IranServer",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "iranrepo",
+      "url": "https://docker.iranrepo.ir/",
+      "maintainer": "IranRepo",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "parspack",
+      "url": "https://registry.docker.ir/",
+      "maintainer": "ParsPack",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "docker",
+      "name": "kernel",
+      "url": "https://docker.kernel.ir/",
+      "maintainer": "Kernel.ir",
+      "source": "https://github.com/MiravaOrg/Mirava/blob/main/mirrors_list.yaml",
+      "verified": false,
+      "lastVerified": null
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-official",
+      "url": "http://archive.ubuntu.com/ubuntu/",
+      "maintainer": "Canonical",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "official": true,
+      "verified": true,
+      "lastVerified": "2026-12-08",
+      "distro": "ubuntu"
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-ir-archive",
+      "url": "https://ir.archive.ubuntu.com/ubuntu/",
+      "maintainer": "HostBaran (Ubuntu country mirror)",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-iranserver",
+      "url": "https://mirror.iranserver.com/ubuntu/",
+      "maintainer": "IranServer",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-mobinhost",
+      "url": "https://ubuntu.mobinhost.com/ubuntu/",
+      "maintainer": "MobinHost",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-pishgaman",
+      "url": "https://ubuntu.pishgaman.net/ubuntu/",
+      "maintainer": "Pishgaman",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu"
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-arvancloud",
+      "url": "https://mirror.arvancloud.ir/ubuntu/",
+      "maintainer": "ArvanCloud",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-famaserver",
+      "url": "https://mirror.famaserver.com/archive/",
+      "maintainer": "FamaServer",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-rasanegar",
+      "url": "https://mirror.rasanegar.com/ubuntu/",
+      "maintainer": "Rasanegar",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-linuxmirrors",
+      "url": "https://repo.linuxmirrors.ir/ubuntu/",
+      "maintainer": "LinuxMirrors.ir",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-parshost",
+      "url": "https://ubuntu.pars.host/",
+      "maintainer": "Pars.host",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-faraso",
+      "url": "http://mirror.faraso.org/ubuntu/",
+      "maintainer": "Faraso",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-dimit",
+      "url": "https://mirrors.ubuntu.dimit.cloud/",
+      "maintainer": "Dimit Cloud",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "ubuntu-iut",
+      "url": "http://repo.iut.ac.ir/repo/Ubuntu/",
+      "maintainer": "Isfahan University of Technology",
+      "source": "https://launchpad.net/ubuntu/+archivemirrors",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "ubuntu",
+      "notes": "Listed as \"Up to date\" on the official Launchpad mirror list on 2026-12-08."
+    },
+    {
+      "tool": "apt",
+      "name": "debian-official",
+      "url": "http://deb.debian.org/debian/",
+      "maintainer": "Debian Project",
+      "source": "https://www.debian.org/mirror/list",
+      "official": true,
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian",
+      "notes": "Could not be probed from the maintainer network used for the first release."
+    },
+    {
+      "tool": "apt",
+      "name": "debian-arvancloud",
+      "url": "https://mirror.arvancloud.ir/debian/",
+      "maintainer": "ArvanCloud",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-iranserver",
+      "url": "https://mirror.iranserver.com/debian/",
+      "maintainer": "IranServer",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-iut",
+      "url": "http://repo.iut.ac.ir/repo/debian/",
+      "maintainer": "Isfahan University of Technology",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-sindad",
+      "url": "https://ir.debian.sindad.cloud/debian/",
+      "maintainer": "Sindad",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-0-1-cloud",
+      "url": "https://mirror.0-1.cloud/debian/",
+      "maintainer": "Sefroyek Pardaz (0-1.cloud)",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-pardisco",
+      "url": "https://mirrors.pardisco.co/debian/",
+      "maintainer": "Pardisco",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-mobinhost",
+      "url": "https://debian.mobinhost.com/debian/",
+      "maintainer": "MobinHost",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    },
+    {
+      "tool": "apt",
+      "name": "debian-abrha",
+      "url": "https://repo.abrha.net/debian/",
+      "maintainer": "Abrha",
+      "source": "https://github.com/aminnez/linux-mirror-ranker/blob/main/mirrors_Debian.txt",
+      "verified": false,
+      "lastVerified": null,
+      "distro": "debian"
+    }
+  ]
+}
