@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/hoseininjast/mirror-switcher/blob/main/mirrors.schema.json",
+  "title": "mirror-switcher mirror list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "mirrors"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "mirrors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/mirror" }
+    }
+  },
+  "definitions": {
+    "mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "name", "url", "maintainer", "source", "verified", "lastVerified"],
+      "properties": {
+        "tool": {
+          "description": "Which registry this mirror serves. yarn and pnpm use the npm entries.",
+          "enum": ["npm", "pip", "composer", "docker", "apt"]
+        },
+        "name": {
+          "description": "Short id used on the command line. Unique per tool.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+        },
+        "url": {
+          "description": "Base URL exactly as it goes into the tool's config. Must end with a slash.",
+          "type": "string",
+          "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~%/-]*)?/$"
+        },
+        "maintainer": { "type": "string", "minLength": 2 },
+        "source": {
+          "description": "Link to the page that documents this endpoint (provider docs, an official mirror list, ...).",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "verified": {
+          "description": "true only if someone actually probed the URL and it answered correctly on lastVerified.",
+          "type": "boolean"
+        },
+        "lastVerified": {
+          "description": "YYYY-MM-DD of the last successful probe, or null if never verified.",
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          ]
+        },
+        "official": {
+          "description": "The tool's upstream default registry.",
+          "type": "boolean"
+        },
+        "distro": {
+          "description": "Required for apt mirrors.",
+          "enum": ["ubuntu", "debian"]
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "tool": { "const": "apt" } } },
+          "then": { "required": ["distro"] },
+          "else": { "not": { "required": ["distro"] } }
+        },
+        {
+          "if": { "properties": { "verified": { "const": true } } },
+          "then": { "properties": { "lastVerified": { "type": "string" } } }
+        }
+      ]
+    }
+  }
+}
