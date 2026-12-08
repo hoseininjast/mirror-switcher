@@ -5,7 +5,7 @@
 <h1 align="center">mirror-switcher</h1>
 
 <p align="center">
-  <b>One command to move npm, yarn, pnpm, pip, composer, Docker and apt to mirrors that work from your network.</b><br>
+  <b>One command to move 18 package managers (npm, pip, Go, Cargo, Gradle/Android, Flutter, Docker, apt and more) to mirrors that work from your network.</b><br>
   Built for developers in Iran, where the official registries are often slow, blocked or sanctioned.
 </p>
 
@@ -25,11 +25,23 @@
   <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white">
   <img alt="Yarn" src="https://img.shields.io/badge/Yarn-2C8EBB?style=for-the-badge&logo=yarn&logoColor=white">
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white">
   <img alt="pip" src="https://img.shields.io/badge/pip-3775A9?style=for-the-badge&logo=pypi&logoColor=white">
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black">
   <img alt="Composer" src="https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white">
+  <br>
+  <img alt="Cargo" src="https://img.shields.io/badge/Cargo-000000?style=for-the-badge&logo=rust&logoColor=white">
+  <img alt="RubyGems" src="https://img.shields.io/badge/RubyGems-E9573F?style=for-the-badge&logo=rubygems&logoColor=white">
+  <img alt="NuGet" src="https://img.shields.io/badge/NuGet-004880?style=for-the-badge&logo=nuget&logoColor=white">
+  <img alt="Maven" src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white">
+  <img alt="Gradle / Android" src="https://img.shields.io/badge/Gradle_/_Android-02303A?style=for-the-badge&logo=gradle&logoColor=white">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white">
+  <br>
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
   <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
   <img alt="Debian" src="https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white">
+  <img alt="Alpine" src="https://img.shields.io/badge/Alpine-0D597F?style=for-the-badge&logo=alpinelinux&logoColor=white">
 </p>
 
 ```sh
@@ -85,7 +97,7 @@ mirror-switcher reset [tool]            restore the config from before the first
 mirror-switcher list [tool]             list the mirrors in mirrors.json
 ```
 
-Tools: `npm`, `yarn`, `pnpm`, `pip`, `composer`, `docker`, `apt`
+Tools: `npm`, `yarn`, `pnpm`, `nvm` (Node.js downloads for nvm/fnm/n), `pip`, `huggingface`, `composer`, `go`, `cargo`, `gem`, `bundler`, `nuget`, `maven`, `gradle` (Android), `flutter`, `docker`, `apt`, `alpine`. Aliases work too: `golang`, `rust`, `ruby`, `dotnet`, `android`, `dart`, `hf`, `node`, `apk`.
 
 | Option | Meaning |
 | --- | --- |
@@ -168,9 +180,43 @@ third-party repositories (Docker, PPAs, …) are left alone.
 | composer | `$COMPOSER_HOME/config.json` (`~/.composer` or `~/.config/composer`, Windows `%APPDATA%\Composer`) | `repositories.packagist` |
 | docker | Linux `/etc/docker/daemon.json` · Docker Desktop `~/.docker/daemon.json` | `registry-mirrors` |
 | apt | `/etc/apt/sources.list.d/ubuntu.sources` / `debian.sources`, or `/etc/apt/sources.list` | archive URIs |
+| alpine | `/etc/apk/repositories` | repository URLs |
+| go | `go env GOENV` (`~/.config/go/env`, macOS `~/Library/Application Support/go/env`, Windows `%APPDATA%\go\env`) | `GOPROXY=…,direct` |
+| cargo | `~/.cargo/config.toml` (or `$CARGO_HOME`) | `[source.crates-io] replace-with` |
+| gem | `~/.gemrc` | `:sources:` |
+| bundler | `~/.bundle/config` | `BUNDLE_MIRROR__HTTPS://RUBYGEMS__ORG/` |
+| nuget | `~/.nuget/NuGet/NuGet.Config` · Windows `%APPDATA%\NuGet\NuGet.Config` | the `nuget.org` source |
+| maven | `~/.m2/settings.xml` | a `<mirror>` for `central` |
+| gradle | `~/.gradle/init.d/mirror-switcher.gradle` (or `$GRADLE_USER_HOME`) | init script, see below |
+| flutter | your shell profile (`~/.bashrc`, `~/.zshrc`, `~/.bash_profile`, fish `conf.d`) | `PUB_HOSTED_URL`, `FLUTTER_STORAGE_BASE_URL` |
+| huggingface | your shell profile | `HF_ENDPOINT` |
+| nvm | your shell profile | `NVM_NODEJS_ORG_MIRROR`, `FNM_NODE_DIST_MIRROR`, `N_NODE_MIRROR` |
 
 `status` warns you when an environment variable such as `PIP_INDEX_URL` or
 `NPM_CONFIG_REGISTRY` overrides the file.
+
+### 📝 Notes per tool
+
+- **Gradle / Android:** Gradle has no global registry setting, so mirror-switcher
+  installs an init script that puts the mirror *in front of* the repositories your
+  build declares. Your build files are not changed, and the original repositories
+  stay as a fallback. It also works with `FAIL_ON_PROJECT_REPOS`. A Gradle mirror
+  must serve Google's Maven repository as well as Maven Central; `test gradle`
+  checks this by fetching an AndroidX artifact. The Gradle wrapper download
+  (`distributionUrl` in `gradle-wrapper.properties`) is per project and is not
+  changed.
+- **Go:** `GOPROXY` is set to `<mirror>,direct`. If `go` then fails with checksum
+  errors because `sum.golang.org` is blocked, use a mirror that proxies the
+  checksum database, or run `go env -w GOSUMDB=off` *at your own risk*: it turns
+  off a security check.
+- **Flutter, Hugging Face, nvm:** these tools only read environment variables, so
+  mirror-switcher writes a clearly marked block to your shell profile. Open a new
+  terminal afterwards. `reset` removes only that block. On Windows, set the
+  variables yourself, for example `setx PUB_HOSTED_URL "https://dart.devneeds.ir"`.
+- **Docker:** `use docker` without a name writes the three fastest working
+  mirrors, so Docker falls back to the next one if the first is down.
+- **Alpine:** useful inside Dockerfiles. Run `mirror-switcher use alpine` as root, or
+  print the change with `--dry-run` and copy it into your Dockerfile.
 
 ### 💾 Backups and reset
 
@@ -187,12 +233,14 @@ Each entry has the tool, a short name, the URL, the maintainer, a link to the
 page that documents it, and `verified` / `lastVerified`.
 
 **About `verified`:** an entry is `"verified": true` only when someone probed it
-and it answered on `lastVerified`. The current list was checked from one
-connection in Iran on 2026-12-08: 39 of 56 mirrors answered. The ones that did
-not answer are kept as `"verified": false` with a note saying what failed,
-because a mirror that fails on one ISP can work on another. Results from other
-cities and ISPs are very welcome: run `node scripts/verify-mirrors.js` and open an
-issue or pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+and it answered on `lastVerified`. The npm, pip, composer, Docker and apt
+mirrors were checked from one connection in Iran on 2026-12-08: 39 of 56
+answered. Mirrors added later (Go, Cargo, Gradle, Flutter, …) come from provider
+docs and community guides and are not verified yet. Mirrors that fail are kept as
+`"verified": false` with a note saying what failed, because a mirror that fails
+on one ISP can work on another. Results from other cities and ISPs are very
+welcome: run `node scripts/verify-mirrors.js` and open an issue or pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Mirrors are run by third parties. A mirror can serve whatever it wants, so only
 use providers you trust. npm, yarn and pnpm still check downloaded packages

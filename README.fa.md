@@ -5,7 +5,7 @@
 <h1 align="center">mirror-switcher</h1>
 
 <p align="center" dir="rtl">
-  <b>با یک دستور، npm، yarn، pnpm، pip، composer، داکر و apt را روی میرورهایی بگذارید که از اینترنت شما کار می‌کنند.</b><br>
+  <b>با یک دستور، ۱۸ پکیج‌منیجر (npm، pip، Go، Cargo، Gradle/اندروید، Flutter، داکر، apt و …) را روی میرورهایی بگذارید که از اینترنت شما کار می‌کنند.</b><br>
   ساخته‌شده برای برنامه‌نویس‌های ایرانی که مخزن‌های رسمی برایشان کند، فیلتر یا تحریم است.
 </p>
 
@@ -25,11 +25,23 @@
   <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white">
   <img alt="Yarn" src="https://img.shields.io/badge/Yarn-2C8EBB?style=for-the-badge&logo=yarn&logoColor=white">
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white">
   <img alt="pip" src="https://img.shields.io/badge/pip-3775A9?style=for-the-badge&logo=pypi&logoColor=white">
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black">
   <img alt="Composer" src="https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white">
+  <br>
+  <img alt="Cargo" src="https://img.shields.io/badge/Cargo-000000?style=for-the-badge&logo=rust&logoColor=white">
+  <img alt="RubyGems" src="https://img.shields.io/badge/RubyGems-E9573F?style=for-the-badge&logo=rubygems&logoColor=white">
+  <img alt="NuGet" src="https://img.shields.io/badge/NuGet-004880?style=for-the-badge&logo=nuget&logoColor=white">
+  <img alt="Maven" src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white">
+  <img alt="Gradle / Android" src="https://img.shields.io/badge/Gradle_/_Android-02303A?style=for-the-badge&logo=gradle&logoColor=white">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white">
+  <br>
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
   <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
   <img alt="Debian" src="https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white">
+  <img alt="Alpine" src="https://img.shields.io/badge/Alpine-0D597F?style=for-the-badge&logo=alpinelinux&logoColor=white">
 </p>
 
 ```sh
@@ -106,7 +118,7 @@ mirror-switcher list [tool]             فهرست میرورهای mirrors.json
 
 <div dir="rtl">
 
-ابزارها: `npm`، `yarn`، `pnpm`، `pip`، `composer`، `docker`، `apt`
+ابزارها: `npm`، `yarn`، `pnpm`، `nvm` (دانلود Node.js برای nvm/fnm/n)، `pip`، `huggingface`، `composer`، `go`، `cargo`، `gem`، `bundler`، `nuget`، `maven`، `gradle` (اندروید)، `flutter`، `docker`، `apt`، `alpine`. نام‌های دیگر هم کار می‌کنند: `golang`، `rust`، `ruby`، `dotnet`، `android`، `dart`، `hf`، `node`، `apk`.
 
 | گزینه | توضیح |
 | --- | --- |
@@ -167,8 +179,36 @@ sudo systemctl restart docker
 | composer | `config.json` در `COMPOSER_HOME` |
 | docker | لینوکس: `/etc/docker/daemon.json`، Docker Desktop: `~/.docker/daemon.json` |
 | apt | `/etc/apt/sources.list.d/ubuntu.sources` یا `debian.sources` یا `/etc/apt/sources.list` |
+| alpine | `/etc/apk/repositories` |
+| go | فایل `go env GOENV` (لینوکس: `~/.config/go/env`) |
+| cargo | `~/.cargo/config.toml` |
+| gem / bundler | `~/.gemrc` / `~/.bundle/config` |
+| nuget | `~/.nuget/NuGet/NuGet.Config` (ویندوز: `%APPDATA%\NuGet\NuGet.Config`) |
+| maven | `~/.m2/settings.xml` |
+| gradle | `~/.gradle/init.d/mirror-switcher.gradle` |
+| flutter / huggingface / nvm | فایل پروفایل شل (`~/.bashrc`، `~/.zshrc`، …) |
 
 جزئیات کامل در [README انگلیسی](README.md#-which-files-are-changed) آمده است.
+
+### 📝 نکته‌های هر ابزار
+
+- **Gradle / اندروید:** Gradle تنظیم سراسری برای مخزن ندارد. برای همین mirror-switcher یک
+  init script نصب می‌کند که میرور را *قبل از* مخزن‌های پروژه قرار می‌دهد. فایل‌های پروژه
+  تغییر نمی‌کنند و مخزن‌های اصلی به‌عنوان پشتیبان باقی می‌مانند. با `FAIL_ON_PROJECT_REPOS`
+  هم کار می‌کند. میرور Gradle باید مخزن Google را هم داشته باشد؛ `test gradle` این را با
+  دانلود یک پکیج AndroidX بررسی می‌کند. دانلود خود Gradle wrapper (`distributionUrl`) مربوط
+  به هر پروژه است و تغییر نمی‌کند.
+- **Go:** مقدار `GOPROXY` روی `<mirror>,direct` تنظیم می‌شود. اگر به‌خاطر بسته بودن
+  `sum.golang.org` خطای checksum گرفتید، از میروری استفاده کنید که checksum را هم دارد، یا
+  *با مسئولیت خودتان* `go env -w GOSUMDB=off` را اجرا کنید (یک بررسی امنیتی را خاموش می‌کند).
+- **Flutter، Hugging Face و nvm:** این ابزارها فقط متغیر محیطی می‌خوانند، پس mirror-switcher
+  یک بخش مشخص‌شده در پروفایل شل شما می‌نویسد. بعدش یک ترمینال جدید باز کنید. `reset` فقط همان
+  بخش را حذف می‌کند. در ویندوز متغیرها را خودتان تنظیم کنید، مثلاً
+  `setx PUB_HOSTED_URL "https://dart.devneeds.ir"`.
+- **داکر:** `use docker` بدون نام میرور، سه میرور سریع و سالم را می‌نویسد تا اگر اولی قطع شد
+  داکر سراغ بعدی برود.
+- **Alpine:** برای Dockerfileها مفید است. `mirror-switcher use alpine` را با root اجرا کنید
+  یا تغییر را با `--dry-run` ببینید و در Dockerfile کپی کنید.
 
 ### 💾 بکاپ و reset
 
@@ -183,11 +223,13 @@ sudo systemctl restart docker
 مورد شامل ابزار، نام کوتاه، آدرس، نگه‌دارنده، لینک منبع و `verified` / `lastVerified` است.
 
 **درباره‌ی `verified`:** یک میرور فقط وقتی `"verified": true` است که کسی آن را تست کرده و در
-تاریخ `lastVerified` جواب داده باشد. فهرست فعلی در ۸ دسامبر ۲۰۲۶ از یک اینترنت داخل ایران تست
-شد و ۳۹ میرور از ۵۶ میرور جواب دادند. میرورهایی که جواب ندادند حذف نشده‌اند؛ با
-`"verified": false` و یک یادداشت درباره‌ی خطا باقی مانده‌اند، چون ممکن است روی یک اینترنت
-کار نکنند ولی روی اینترنت دیگری کار کنند. نتیجه‌ی تست از شهرها و اینترنت‌های دیگر خیلی کمک
-می‌کند: `node scripts/verify-mirrors.js` را اجرا کنید و Issue یا Pull Request بفرستید.
+تاریخ `lastVerified` جواب داده باشد. میرورهای npm، pip، composer، داکر و apt در ۸ دسامبر ۲۰۲۶
+از یک اینترنت داخل ایران تست شدند و ۳۹ از ۵۶ میرور جواب دادند. میرورهایی که بعداً اضافه شدند
+(Go، Cargo، Gradle، Flutter و …) از مستندات سرویس‌دهنده‌ها و راهنماهای عمومی آمده‌اند و هنوز
+تست نشده‌اند. میرورهایی که جواب ندادند حذف نشده‌اند؛ با `"verified": false` و یک یادداشت درباره‌ی
+خطا باقی مانده‌اند، چون ممکن است روی یک اینترنت کار نکنند ولی روی اینترنت دیگری کار کنند.
+نتیجه‌ی تست از شهرها و اینترنت‌های دیگر خیلی کمک می‌کند: `node scripts/verify-mirrors.js` را
+اجرا کنید و Issue یا Pull Request بفرستید.
 راهنما: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 میرورها را شرکت‌های دیگر اداره می‌کنند و می‌توانند هر چیزی تحویل بدهند؛ فقط از
