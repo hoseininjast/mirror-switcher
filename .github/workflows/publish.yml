@@ -1,10 +1,14 @@
 name: Publish to npm
 
-# Runs when a version tag such as v0.1.0 is pushed.
+# Runs on every push to main (and on version tags such as v0.1.0, or by hand).
+# It publishes only when the version in package.json is not on npm yet, so to
+# release: bump "version" in package.json and push to main.
 # Needs the repository secret NPM_TOKEN (an npm access token with publish rights).
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,13 +28,26 @@ jobs:
       - run: npm run validate:mirrors
       - run: npm test
       - name: Check that the tag matches package.json
+        if: github.ref_type == 'tag'
         run: |
           version="$(node -p "require('./package.json').version")"
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME does not match package.json version $version" >&2
             exit 1
           fi
+      - name: Skip if this version is already on npm
+        id: check
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published; nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check that NPM_TOKEN is set
+        if: steps.check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -38,6 +55,7 @@ jobs:
             echo "Add an npm token as the repository secret NPM_TOKEN first." >&2
             exit 1
           fi
-      - run: npm publish --provenance --access public
+      - if: steps.check.outputs.publish == 'true'
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
