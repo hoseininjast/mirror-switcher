@@ -43,7 +43,7 @@ function applyChange(ctx, tool, file, before, after) {
   const { backupPath, isOriginal } = backup.backupFile(ctx, tool, file, before);
   ctx.out(`  Backup: ${backupPath}${isOriginal ? ' (original, used by `reset`)' : ''}`);
 
-  if (ctx.isRoot || canWrite(file)) {
+  if (ctx.isRoot || (ctx.canWrite || canWrite)(file)) {
     if (after == null) fs.rmSync(file, { force: true });
     else writeFileAtomic(file, after);
     ctx.out(c.green(`  ${after == null ? 'Deleted' : 'Updated'} ${file}`));
