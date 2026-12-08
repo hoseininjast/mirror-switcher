@@ -1,0 +1,36 @@
+{
+  "name": "mirror-switcher",
+  "version": "0.1.0",
+  "description": "Switch npm, yarn, pnpm, pip, composer, docker and apt to working mirrors (built for developers in Iran).",
+  "keywords": ["mirror", "iran", "npm", "pip", "composer", "docker", "apt", "registry"],
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "mirror-switcher": "bin/mirror-switcher.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "mirrors.json",
+    "mirrors.schema.json",
+    "README.md",
+    "README.fa.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "validate:mirrors": "node scripts/validate-mirrors.js",
+    "verify:mirrors": "node scripts/verify-mirrors.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoseininjast/mirror-switcher.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hoseininjast/mirror-switcher/issues"
+  },
+  "homepage": "https://github.com/hoseininjast/mirror-switcher#readme"
+}
