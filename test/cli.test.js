@@ -109,7 +109,7 @@ test('docker as non-root: stages the file and prints the exact sudo commands', a
   const r = await cli(['use', 'docker', 'liara'], { home, root, canWrite: () => false });
   assert.equal(r.code, 0, r.err);
   assert.equal(fs.readFileSync(target, 'utf8'), '{"log-level":"warn"}\n', 'root-owned file must not be touched');
-  const staged = r.out.match(/sudo cp (\S+) (\S+)/);
+  const staged = r.out.match(/sudo cp '?([^'\s]+)'? '?([^'\s]+)'?/);
   assert.ok(staged, r.out);
   assert.equal(staged[2], target);
   assert.deepEqual(JSON.parse(fs.readFileSync(staged[1], 'utf8')), {
@@ -127,7 +127,9 @@ test('apt on Ubuntu: stages sources and prints sudo apt-get update', async () =>
   fs.writeFileSync(src, 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble\nComponents: main\n');
   const r = await cli(['use', 'apt', 'ubuntu-arvancloud'], { home, root, installed: ['apt-get'], canWrite: () => false });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, new RegExp(`sudo cp \\S+ ${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  const cp = r.out.match(/sudo cp '?([^'\s]+)'? '?([^'\s]+)'?/);
+  assert.ok(cp, r.out);
+  assert.equal(cp[2], src);
   assert.match(r.out, /sudo apt-get update/);
   const t = await cli(['test', 'apt'], { home, root, working: { 'ubuntu-arvancloud': 10 } });
   assert.doesNotMatch(t.out, /debian-/, 'only mirrors for the detected distro are probed');
