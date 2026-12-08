@@ -86,19 +86,23 @@ mirror-switcher auto --dry-run
 mirror-switcher reset
 ```
 
-Example output of `mirror-switcher test npm`:
+Real output of `mirror-switcher test npm` from a connection in Iran (December 2026):
 
 ```text
 npm: probing mirrors (timeout 5000 ms)...
-#  Mirror            Result           HTTP  Latency  Listed as            URL
--  ----------------  ---------------  ----  -------  -------------------  ------------------------------------------------
-1  runflare          OK               200   41 ms    unverified           https://mirror-npm.runflare.com/
-2  liara             OK               200   63 ms    unverified           https://package-mirror.liara.ir/repository/npm/
-3  npmjs (official)  OK               200   812 ms   verified 2026-12-08  https://registry.npmjs.org/
-4  ito               FAIL: timeout    -     -        unverified           https://archive.ito.gov.ir/npm/
+#  Mirror            Result            HTTP  Latency  Listed as            URL
+-  ----------------  ----------------  ----  -------  -------------------  ------------------------------------------------
+1  liara             OK                200   599 ms   verified 2026-12-08  https://package-mirror.liara.ir/repository/npm/
+2  chabokan          OK                200   778 ms   verified 2026-12-08  https://mirror2.chabokan.net/npm/
+3  npmjs (official)  OK                200   948 ms   verified 2026-12-08  https://registry.npmjs.org/
+4  runflare          OK                200   985 ms   verified 2026-12-08  https://mirror-npm.runflare.com/
+5  kargadan          OK                200   1083 ms  verified 2026-12-08  https://mirror.kargadan.ir/repository/npm-group/
+6  abrha             OK                200   1919 ms  verified 2026-12-08  https://mirror.abrha.net/repository/npm/
+7  ito               FAIL: ENOTFOUND   -     -        unverified           https://archive.ito.gov.ir/npm/
+8  pardisco          FAIL: ECONNRESET  -     -        unverified           https://mirrors.pardisco.co/npm/
 ```
 
-_(Illustrative output: your results depend on your network.)_
+_Your results depend on your network: run `test` yourself._
 
 ### Docker and apt (root)
 
@@ -106,7 +110,6 @@ _(Illustrative output: your results depend on your network.)_
 $ mirror-switcher use docker liara
 
 docker
-  Note: "liara" is not verified in mirrors.json yet. Please report whether it works.
   File: /etc/docker/daemon.json
     -   "log-level": "warn"
     +   "log-level": "warn",
@@ -156,12 +159,13 @@ All mirrors live in [`mirrors.json`](mirrors.json), which anyone can edit.
 Each entry has the tool, a short name, the URL, the maintainer, a link to the
 page that documents it, and `verified` / `lastVerified`.
 
-**About `verified`:** the first version of this list was compiled from provider
-documentation and community lists, from a network outside Iran. Most Iranian
-mirrors only answer from Iranian IP addresses, so none of them could be checked
-and all are marked `"verified": false`. If you are in Iran, running
-`node scripts/verify-mirrors.js --write` and sending a pull request is the most
-useful contribution you can make. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**About `verified`:** an entry is `"verified": true` only when someone probed it
+and it answered on `lastVerified`. The current list was checked from one
+connection in Iran on 2026-12-08: 39 of 56 mirrors answered. The ones that did
+not answer are kept as `"verified": false` with a note saying what failed,
+because a mirror that fails on one ISP can work on another. Results from other
+cities and ISPs are very welcome: run `node scripts/verify-mirrors.js` and open an
+issue or pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Mirrors are run by third parties. A mirror can serve whatever it wants, so only
 use providers you trust. npm, yarn and pnpm still check downloaded packages
