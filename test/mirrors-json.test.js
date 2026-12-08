@@ -13,7 +13,7 @@ test('mirrors.json is valid', () => {
 });
 
 test('every tool has exactly one official entry (apt: one per distro)', () => {
-  for (const key of ['npm', 'pip', 'composer', 'docker', 'apt/ubuntu', 'apt/debian']) {
+  for (const key of ['npm', 'pip', 'composer', 'docker', 'apt/ubuntu', 'apt/debian', 'go', 'nuget', 'maven', 'gradle', 'flutter', 'cargo', 'gem', 'alpine', 'huggingface', 'node']) {
     const [tool, distro] = key.split('/');
     const n = data.mirrors.filter((m) => m.tool === tool && m.official && (!distro || m.distro === distro)).length;
     assert.equal(n, 1, key);
@@ -32,6 +32,9 @@ test('validator rejects bad entries', () => {
     [(d) => { d.mirrors[1].lastVerified = '2999-01-01'; }, /future/],
     [(d) => { delete d.mirrors.find((m) => m.tool === 'apt').distro; }, /distro/],
     [(d) => { d.mirrors[1].extra = 1; }, /additional/],
+    [(d) => { delete d.mirrors.find((m) => m.tool === 'flutter').storageUrl; }, /storageUrl/],
+    [(d) => { d.mirrors[1].storageUrl = 'https://x/'; }, /storageUrl|must NOT/],
+    [(d) => { d.mirrors.find((m) => m.tool === 'nuget').url = 'https://x/'; }, /pattern/],
   ];
   for (const [mutate, re] of cases) {
     const d = clone();

@@ -67,7 +67,7 @@ test('use fails cleanly when no mirror answers', async () => {
 });
 
 test('unknown tool / mirror names give helpful errors', async () => {
-  assert.match((await cli(['use', 'gradle'])).err, /Unknown tool "gradle"/);
+  assert.match((await cli(['use', 'cobol'])).err, /Unknown tool "cobol"/);
   assert.match((await cli(['use', 'npm', 'nope'])).err, /Available: npmjs, runflare/);
 });
 
@@ -195,4 +195,26 @@ test('choosing the official registry with no config file creates nothing', async
   assert.match(r.out, /Already using npmjs/);
   assert.equal(fs.existsSync(npmrc(home)), false);
   assert.equal(fs.existsSync(path.join(home, '.config', 'pip', 'pip.conf')), false);
+});
+
+test('use docker without a name keeps the fastest 3 mirrors as fallbacks', async () => {
+  const home = tmpdir();
+  const root = tmpdir();
+  const r = await cli(['use', 'docker'], { home, root, isRoot: true, working: { liara: 30, arvancloud: 10, runflare: 50, kernel: 70, dockerhub: 500 } });
+  assert.equal(r.code, 0, r.err);
+  const json = JSON.parse(fs.readFileSync(path.join(root, 'etc', 'docker', 'daemon.json'), 'utf8'));
+  assert.deepEqual(json['registry-mirrors'], ['https://docker.arvancloud.ir', 'https://docker-mirror.liara.ir', 'https://mirror-docker.runflare.com']);
+});
+
+test('reset of an env tool keeps later edits to the shell profile', async () => {
+  const home = tmpdir();
+  const profile = path.join(home, '.bashrc');
+  fs.writeFileSync(profile, 'alias ll=ls\n');
+  const env = { SHELL: '/bin/bash' };
+  await cli(['use', 'flutter', 'devneeds'], { home, env, installed: ['flutter'] });
+  assert.match(fs.readFileSync(profile, 'utf8'), /PUB_HOSTED_URL/);
+  fs.appendFileSync(profile, 'export EDITOR=vim\n');
+  const r = await cli(['reset', 'flutter'], { home, env });
+  assert.equal(r.code, 0, r.err);
+  assert.equal(fs.readFileSync(profile, 'utf8'), 'alias ll=ls\nexport EDITOR=vim\n');
 });
